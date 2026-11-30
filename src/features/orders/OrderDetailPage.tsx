@@ -9,6 +9,7 @@ import { asApiError } from '../../lib/api/client';
 import { cancelOrder, getOrder, reconcileOrder } from '../../lib/api/endpoints';
 import type { ApiError } from '../../lib/api/client';
 import { formatDateTime, formatKg } from '../../lib/format';
+import { formatDeliveryWindow } from '../../lib/dateRange';
 import { useAsync } from '../../lib/useAsync';
 import { useAuth } from '../auth/AuthProvider';
 import { InvoiceDownloadButton } from '../invoices/InvoiceDownloadButton';
@@ -80,6 +81,9 @@ export function OrderDetailPage() {
         <StatusBadge status={current.status} />
       </div>
       <p className="muted">Placed {formatDateTime(current.created_at)}</p>
+      {current.status === 'confirmed' && (
+        <p className="muted">Estimated delivery {formatDeliveryWindow(new Date(current.created_at), 7)}</p>
+      )}
 
       {current.status === 'payment_pending' && (
         <div className="banner banner-warning" role="status">
