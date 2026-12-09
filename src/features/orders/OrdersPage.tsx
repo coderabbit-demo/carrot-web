@@ -19,7 +19,8 @@ export function OrdersPage() {
       {orders.loading && !orders.data && <Spinner label="Loading orders…" />}
       {orders.data && orders.data.length === 0 && (
         <EmptyState title="No orders yet">
-          <Link to="/catalog">Browse the catalog</Link> to place your first order.
+          <Link to="/catalog">Browse the catalog</Link> to place your first order — most suppliers accept
+          same-week delivery for new buyers.
         </EmptyState>
       )}
       {orders.data && orders.data.length > 0 && (
