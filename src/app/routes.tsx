@@ -8,6 +8,7 @@ import { CatalogPage } from '../features/catalog/CatalogPage';
 import { InvoicesPage } from '../features/invoices/InvoicesPage';
 import { OrderDetailPage } from '../features/orders/OrderDetailPage';
 import { OrdersPage } from '../features/orders/OrdersPage';
+import { OrderReportsPage } from '../features/reports/OrderReportsPage';
 import { Layout } from './Layout';
 import { ProtectedRoute } from './ProtectedRoute';
 
@@ -24,6 +25,7 @@ export function AppRoutes() {
           <Route path="/orders" element={<OrdersPage />} />
           <Route path="/orders/:orderId" element={<OrderDetailPage />} />
           <Route path="/invoices" element={<InvoicesPage />} />
+          <Route path="/reports" element={<OrderReportsPage />} />
           <Route path="/account" element={<AccountPage />} />
           <Route
             path="*"
