@@ -2,11 +2,22 @@ import type { Money } from './api/types';
 
 // Display only. All arithmetic below stays in integer minor units.
 export function formatMoney(value: Money): string {
-  const formatter = new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency: value.currency,
-  });
-  return formatter.format(value.amount_minor / 100);
+  // `Intl.NumberFormat` throws synchronously for a currency code it doesn't recognize
+  // (empty string, a stale/misconfigured upstream value, etc). That would otherwise crash
+  // the whole page mid-render, so fall back to a plain numeric amount instead.
+  try {
+    const formatter = new Intl.NumberFormat('en-US', {
+      style: 'currency',
+      currency: value.currency,
+    });
+    return formatter.format(value.amount_minor / 100);
+  } catch {
+    const amount = (value.amount_minor / 100).toLocaleString('en-US', {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    });
+    return `${amount} ${value.currency || '(unknown currency)'}`.trim();
+  }
 }
 
 export function multiply(unit: Money, quantity: number): Money {

@@ -11,6 +11,11 @@ describe('formatMoney', () => {
     expect(formatMoney(usd(0))).toBe('$0.00');
     expect(formatMoney(usd(123456789))).toBe('$1,234,567.89');
   });
+
+  it('falls back to a plain numeric amount instead of crashing on an invalid currency code', () => {
+    expect(formatMoney({ amount_minor: 175, currency: '' })).toBe('1.75 (unknown currency)');
+    expect(formatMoney({ amount_minor: 175, currency: 'NOT_A_CODE' })).toBe('1.75 NOT_A_CODE');
+  });
 });
 
 describe('multiply', () => {
