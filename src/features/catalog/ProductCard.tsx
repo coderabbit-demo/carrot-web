@@ -7,6 +7,7 @@ import type { Product } from '../../lib/api/types';
 import { useCart } from '../cart/CartProvider';
 import { parseQuantityInput } from '../cart/cartLogic';
 import { AVAILABILITY_LABELS, availabilityOf } from './availability';
+import { renderDescription } from './richDescription';
 
 export function ProductCard({ product }: { product: Product }) {
   const cart = useCart();
@@ -39,7 +40,7 @@ export function ProductCard({ product }: { product: Product }) {
         <h2>{product.name}</h2>
         <span className={`avail avail-${availability}`}>{AVAILABILITY_LABELS[availability]}</span>
       </header>
-      <p className="muted">{product.description}</p>
+      <p className="muted" dangerouslySetInnerHTML={{ __html: renderDescription(product.description) }} />
       <p className="price">
         <Money value={product.unit_price} /> <span className="muted">per kg</span>
       </p>
