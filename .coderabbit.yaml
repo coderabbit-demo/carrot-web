@@ -28,8 +28,8 @@ reviews:
   commit_status: false
 
   # Issue Tracking
-  assess_linked_issues: false
-  related_issues: false
+  assess_linked_issues: true
+  related_issues: true
 
   # Review all branches
   auto_review:
@@ -47,7 +47,7 @@ reviews:
     description:
       mode: warning
     issue_assessment:
-      mode: "off"
+      mode: warning
     docstrings:
       mode: warning
 
