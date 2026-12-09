@@ -11,7 +11,7 @@ enable_free_tier: false
 
 reviews:
   # UX Settings
-  profile: chill
+  profile: assertive
   sequence_diagrams: true
   changed_files_summary: true
   collapse_walkthrough: true
